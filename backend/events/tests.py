@@ -5,7 +5,11 @@ from accounts.models import Organization
 from .models import Event, LandingPage, FormField, TicketCategory
 
 
-@override_settings(EMAIL_PROVIDER='mailpit', EMAIL_BACKEND='django.core.mail.backends.locmem.EmailBackend')
+@override_settings(
+    EMAIL_PROVIDER='mailpit',
+    EMAIL_BACKEND='django.core.mail.backends.locmem.EmailBackend',
+    SECURE_SSL_REDIRECT=False,
+)
 class EventOwnershipAndPublicFlowTests(TestCase):
     def setUp(self):
         self.owner = Organization.objects.create_user('owner@example.com', 'StrongPass123!', name='Owner', phone='1234567890')

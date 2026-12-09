@@ -16,3 +16,7 @@ venv/
 # Frontend dependencies and generated output
 frontend/node_modules/
 frontend/dist/
+
+# Vercel project links and local deployment metadata
+.vercel/
+**/.vercel/

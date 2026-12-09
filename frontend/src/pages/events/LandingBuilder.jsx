@@ -72,7 +72,9 @@ export default function LandingBuilder({ eventId }) {
     setSections(s => s.map(x => x.id === id ? {...x, ...updates} : x))
     try {
       await api.patch(`/events/${eventId}/landing/sections/${id}/`, updates)
+      return true
     } catch { toast.error('Failed to save section') }
+    return false
   }
 
   if (loading) return <Spinner/>
@@ -166,8 +168,22 @@ export default function LandingBuilder({ eventId }) {
 function SectionEditor({ section, idx, total, onMove, onDelete, onUpdate }) {
   const [open, setOpen] = useState(true)
   const [content, setContent] = useState(section.content)
+  const [saving, setSaving] = useState(false)
+  const [saved, setSaved] = useState(false)
 
-  const save = () => onUpdate({ title: section.title, content })
+  const save = async () => {
+    setSaving(true)
+    setSaved(false)
+    try {
+      const didSave = await onUpdate({ title: section.title, content })
+      if (didSave) {
+        setSaved(true)
+        toast.success('Section saved')
+      }
+    } finally {
+      setSaving(false)
+    }
+  }
 
   return (
     <div className="bg-white rounded-xl shadow-sm border border-gray-100">
@@ -187,7 +203,10 @@ function SectionEditor({ section, idx, total, onMove, onDelete, onUpdate }) {
       {open && (
         <div className="px-4 pb-4 border-t border-gray-50">
           <SectionContentEditor type={section.section_type} content={content} onChange={setContent}/>
-          <button onClick={save} className="mt-3 text-sm bg-indigo-600 text-white px-4 py-1.5 rounded-lg hover:bg-indigo-700">Save Section</button>
+          <div className="mt-3 flex min-h-10 items-center gap-3">
+            <button type="button" onClick={event => { event.preventDefault(); event.stopPropagation(); save() }} disabled={saving} className="relative z-10 inline-flex min-h-10 min-w-32 cursor-pointer items-center justify-center rounded-lg bg-indigo-600 px-4 py-2 text-sm font-semibold text-white shadow-sm hover:bg-indigo-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 disabled:cursor-wait disabled:opacity-60">{saving ? 'Saving...' : 'Save Section'}</button>
+            {saved && <span className="text-xs font-medium text-emerald-700" role="status">Changes saved</span>}
+          </div>
         </div>
       )}
     </div>

@@ -7,7 +7,7 @@ import LandingBuilder from './LandingBuilder'
 import FormBuilder from './FormBuilder'
 import TicketManager from './TicketManager'
 import Participants from './Participants'
-import { Eye, Globe, EyeOff, XCircle, Trash2, ExternalLink, ArrowLeft } from 'lucide-react'
+import { Globe, EyeOff, XCircle, Trash2, ExternalLink, ArrowLeft } from 'lucide-react'
 
 const TABS = ['Overview', 'Landing Page', 'Form Builder', 'Tickets', 'Participants']
 const CATEGORIES = ['conference', 'workshop', 'seminar', 'hackathon', 'meetup', 'webinar', 'other']
@@ -194,7 +194,7 @@ function EventOverview({ event, onRefresh }) {
 
   const cls = key => `w-full border rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 ${errors[key] ? 'border-red-400 bg-red-50' : 'border-gray-300'}`
 
-  const Field = ({ label, k, type = 'text', readVal }) => (
+  const renderField = ({ label, k, type = 'text', readVal }) => (
     <div>
       <label className="block text-xs font-semibold text-gray-500 mb-1 uppercase tracking-wide">{label}</label>
       {editing
@@ -230,7 +230,7 @@ function EventOverview({ event, onRefresh }) {
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-          <Field label="Event Name" k="name"/>
+          {renderField({ label: 'Event Name', k: 'name' })}
           <div>
             <label className="block text-xs font-semibold text-gray-500 mb-1 uppercase tracking-wide">Category</label>
             {editing
@@ -240,9 +240,9 @@ function EventOverview({ event, onRefresh }) {
               : <p className="text-sm text-gray-800 py-1 capitalize">{event.category}</p>
             }
           </div>
-          <Field label="Date" k="date" type="date"/>
-          <Field label="Start Time" k="start_time" type="time"/>
-          <Field label="End Time" k="end_time" type="time"/>
+          {renderField({ label: 'Date', k: 'date', type: 'date' })}
+          {renderField({ label: 'Start Time', k: 'start_time', type: 'time' })}
+          {renderField({ label: 'End Time', k: 'end_time', type: 'time' })}
           <div>
             <label className="block text-xs font-semibold text-gray-500 mb-1 uppercase tracking-wide">Mode</label>
             {editing
@@ -253,10 +253,10 @@ function EventOverview({ event, onRefresh }) {
               : <p className="text-sm text-gray-800 py-1 capitalize">{event.mode}</p>
             }
           </div>
-          <Field label="Venue / Location" k="venue"/>
-          <Field label="Organizer Name" k="organizer_name"/>
-          <Field label="Contact Email" k="contact_email" type="email"/>
-          <Field label="Contact Phone" k="contact_phone"/>
+          {renderField({ label: 'Venue / Location', k: 'venue' })}
+          {renderField({ label: 'Organizer Name', k: 'organizer_name' })}
+          {renderField({ label: 'Contact Email', k: 'contact_email', type: 'email' })}
+          {renderField({ label: 'Contact Phone', k: 'contact_phone' })}
         </div>
 
         {editing && (
