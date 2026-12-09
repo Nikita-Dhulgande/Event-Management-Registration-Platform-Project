@@ -1,0 +1,18 @@
+# Local secrets and environment overrides. Keep the example templates shareable.
+.env
+.env.*
+!.env.example
+!**/.env.example
+
+# Local runtime data and Python artifacts
+backend/db.sqlite3
+backend/media/
+__pycache__/
+*.py[cod]
+*.sqlite3
+.venv/
+venv/
+
+# Frontend dependencies and generated output
+frontend/node_modules/
+frontend/dist/
