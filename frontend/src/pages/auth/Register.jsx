@@ -64,8 +64,20 @@ export default function Register() {
         if (data.password) mapped.password = data.password[0]
         if (data.name) mapped.name = data.name[0]
         if (Object.keys(mapped).length) { setErrors(mapped); return }
+
+        const detail = data.detail || data.non_field_errors?.[0]
+        if (detail) {
+          toast.error(detail)
+          return
+        }
       }
-      toast.error('Registration failed. Please try again.')
+      if (!err.response) {
+        toast.error(err.message || 'Cannot reach the API. Check VITE_API_BASE_URL and the API CORS settings.')
+      } else if (err.response.status >= 500) {
+        toast.error('The server could not create the account. Check the API deployment logs and database migrations.')
+      } else {
+        toast.error(err.message || 'Registration failed. Please check the details and try again.')
+      }
     } finally {
       setLoading(false)
     }

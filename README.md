@@ -81,7 +81,7 @@ Do not open, paste, or commit `.env.production`. Do not put database or storage 
 
 ### 3. Deploy the React frontend
 
-Create a second Vercel project from the same repository and set **Root Directory** to `frontend`. Use the Vite preset, build command `npm run build`, and output directory `dist`. Add `VITE_API_BASE_URL` with the API deployment URL plus `/api`, for example `https://your-api.vercel.app/api`. This value is public because it is compiled into the browser app; never place credentials in a `VITE_` variable. The included `frontend/vercel.json` routes app paths such as `/dashboard` and `/event/example` back to the SPA entry point.
+Create a second Vercel project from the same repository and set **Root Directory** to `frontend`. Use the Vite preset, build command `npm run build`, and output directory `dist`. Before deploying, add `VITE_API_BASE_URL` in that frontend project's Production environment with the API deployment URL plus `/api`, for example `https://your-api.vercel.app/api`, then redeploy the frontend. Vite embeds this setting at build time; adding it after a deployment does not update an already-built site. Without it, API calls use `/api` on the frontend domain and registration/login will fail. This value is public because it is compiled into the browser app; never place credentials in a `VITE_` variable. The included `frontend/vercel.json` routes app paths such as `/dashboard` and `/event/example` back to the SPA entry point.
 
 Once Vercel assigns the final frontend domain, add that exact HTTPS origin to the API's `CORS_ALLOWED_ORIGINS`, `CSRF_TRUSTED_ORIGINS`, and `FRONTEND_URL`, then redeploy the API. For preview deployments, add the preview frontend origin to the API's CORS allowlist or use a stable custom preview domain.
 

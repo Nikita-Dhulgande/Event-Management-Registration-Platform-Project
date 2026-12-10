@@ -29,8 +29,12 @@ export default function Login() {
     try {
       await login(form.email, form.password)
       navigate('/dashboard')
-    } catch {
-      setErrors({ password: 'Invalid email or password' })
+    } catch (error) {
+      if (error.response?.status === 401) {
+        setErrors({ password: 'Invalid email or password' })
+      } else {
+        setErrors({ password: error.message || 'Could not reach the API. Check the deployment configuration and try again.' })
+      }
     } finally {
       setLoading(false)
     }
