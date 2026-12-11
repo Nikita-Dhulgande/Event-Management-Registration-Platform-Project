@@ -1,5 +1,8 @@
 import os
+import logging
 from django.conf import settings
+
+logger = logging.getLogger(__name__)
 
 
 def send_confirmation_email(registration, event):
@@ -134,9 +137,14 @@ def _send_via_sendgrid(to_email, subject, html_content, plain_text):
 
         sg = SendGridAPIClient(settings.SENDGRID_API_KEY)
         response = sg.send(message)
-        print(f"[SendGrid] Email sent to {to_email} | Status: {response.status_code}")
+        if response.status_code >= 400:
+            logger.error('SendGrid rejected confirmation email to %s (HTTP %s): %s',
+                         to_email, response.status_code, response.body)
+        else:
+            logger.info('SendGrid accepted confirmation email to %s (HTTP %s)',
+                        to_email, response.status_code)
     except Exception as e:
-        print(f"[SendGrid] Failed to send email: {e}")
+        logger.exception('SendGrid failed to send confirmation email to %s: %s', to_email, e)
 
 
 def _send_via_smtp(to_email, subject, html_content, plain_text):
@@ -150,6 +158,6 @@ def _send_via_smtp(to_email, subject, html_content, plain_text):
         )
         msg.attach_alternative(html_content, 'text/html')
         msg.send()
-        print(f"[Mailpit] Email sent to {to_email}")
+        logger.info('SMTP accepted confirmation email to %s', to_email)
     except Exception as e:
-        print(f"[Mailpit] Failed to send email: {e}")
+        logger.exception('SMTP failed to send confirmation email to %s: %s', to_email, e)

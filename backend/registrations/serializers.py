@@ -159,5 +159,7 @@ class RegistrationCreateSerializer(serializers.Serializer):
                 raise serializers.ValidationError('Event is at full capacity.')
             if ticket and ticket.quantity and ticket.registrations.count() >= ticket.quantity:
                 raise serializers.ValidationError('This ticket category is sold out.')
+            if Registration.objects.filter(event=event, email__iexact=email).exists():
+                raise serializers.ValidationError({'email': 'This email is already registered for this event.'})
             return Registration.objects.create(event=event, ticket_category=ticket, form_data=form_data,
-                                               name=name, email=email, phone=phone)
+                                               name=name, email=email.strip().lower(), phone=phone)
