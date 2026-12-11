@@ -1,8 +1,6 @@
 import { useEffect, useState } from 'react'
 import { useParams } from 'react-router-dom'
-import axios from 'axios'
-
-const api = { get: (url) => axios.get('/api' + url), post: (url, data) => axios.post('/api' + url, data) }
+import api from '../../api/axios'
 import Spinner from '../../components/Spinner'
 import { Calendar, MapPin, Clock, Users, CheckCircle, Mail, Phone, Globe } from 'lucide-react'
 
