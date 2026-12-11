@@ -115,6 +115,14 @@ local_origins = 'http://localhost:5173,http://127.0.0.1:5173,http://localhost:30
 CORS_ALLOWED_ORIGINS = [origin.strip() for origin in os.getenv(
     'CORS_ALLOWED_ORIGINS', local_origins
 ).split(',') if origin.strip()]
+# Allow preview deployments from this frontend Vercel project. Stable/custom
+# frontend domains should still be listed in CORS_ALLOWED_ORIGINS.
+default_vercel_preview_regex = (
+    r'^https://event-management-registration-platform-project-[a-z0-9-]+\.vercel\.app$'
+)
+CORS_ALLOWED_ORIGIN_REGEXES = [pattern.strip() for pattern in os.getenv(
+    'CORS_ALLOWED_ORIGIN_REGEXES', default_vercel_preview_regex
+).split(',') if pattern.strip()]
 CSRF_TRUSTED_ORIGINS = [origin.strip() for origin in os.getenv(
     'CSRF_TRUSTED_ORIGINS', os.getenv('CORS_ALLOWED_ORIGINS', local_origins)
 ).split(',') if origin.strip()]

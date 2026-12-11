@@ -56,6 +56,7 @@ Import the repository into Vercel as a project and set **Root Directory** to `ba
 | `DATABASE_URL` | The PostgreSQL connection URL from the database provider |
 | `ALLOWED_HOSTS` | The stable API deployment host (for example `your-api.vercel.app`) plus any custom API domain |
 | `CORS_ALLOWED_ORIGINS` | Exact frontend origins, comma separated (for example `https://your-frontend.vercel.app`) |
+| `CORS_ALLOWED_ORIGIN_REGEXES` | Optional comma-separated origin regexes; the default permits preview URLs from this frontend Vercel project |
 | `CSRF_TRUSTED_ORIGINS` | Exact trusted HTTPS origins, comma separated |
 | `FRONTEND_URL` | The deployed frontend origin, without a trailing slash |
 | `AWS_STORAGE_BUCKET_NAME` | Bucket name |
@@ -83,7 +84,7 @@ Do not open, paste, or commit `.env.production`. Do not put database or storage 
 
 Create a second Vercel project from the same repository and set **Root Directory** to `frontend`. Use the Vite preset, build command `npm run build`, and output directory `dist`. Before deploying, add `VITE_API_BASE_URL` in that frontend project's Production environment with the API deployment URL plus `/api`, for example `https://your-api.vercel.app/api`, then redeploy the frontend. Vite embeds this setting at build time; adding it after a deployment does not update an already-built site. Without it, API calls use `/api` on the frontend domain and registration/login will fail. This value is public because it is compiled into the browser app; never place credentials in a `VITE_` variable. The included `frontend/vercel.json` routes app paths such as `/dashboard` and `/event/example` back to the SPA entry point.
 
-Once Vercel assigns the final frontend domain, add that exact HTTPS origin to the API's `CORS_ALLOWED_ORIGINS`, `CSRF_TRUSTED_ORIGINS`, and `FRONTEND_URL`, then redeploy the API. For preview deployments, add the preview frontend origin to the API's CORS allowlist or use a stable custom preview domain.
+Once Vercel assigns the final frontend domain, add that exact HTTPS origin to the API's `CORS_ALLOWED_ORIGINS`, `CSRF_TRUSTED_ORIGINS`, and `FRONTEND_URL`, then redeploy the API. Preview URLs for this frontend project are allowed by the default `CORS_ALLOWED_ORIGIN_REGEXES` pattern; set that variable to a comma-separated list if you need to customize the allowed preview domains.
 
 Uploaded media must use the configured object storage in production; Vercel function filesystems are not durable. The API remains deployable without storage for local development, but production image uploads require the bucket settings above.
 
